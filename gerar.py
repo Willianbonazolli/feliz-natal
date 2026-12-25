@@ -1,12 +1,23 @@
-"""Gera natal/index.html: cartão de Natal em ASCII, animado, num arquivo só.
+"""Gera index.html e cena.js, o cartão de Natal em ASCII animado.
 
-Textos, fotos e música ficam em cartas.json. Depois de mudar:  python gerar.py
-Cada amigo entra em "amigos" assim:
-    {"nome": "Fulano", "titulo": "...", "texto": "...", "foto": "fotos/amigos/fulano.jpg"}
+    cartas.json   mensagens e presentes de cada amigo; o site lê na hora, não precisa rodar nada
+    recados.json  recados que passam no céu, com nome e texto; o site também lê na hora
+    site.json     frases do site, músicas, temas, fotos, horário dos presentes
+    modelo.html   a página        estilo.css   o visual        script.js   as animações
+    cena.js       desenhos prontos, feito por este programa (não editar)
+
+Depois de mudar site.json, modelo.html, estilo.css, script.js ou uma foto:  python gerar.py
+Amigo novo: uma linha em "amigos" de site.json e as mensagens dele, com o mesmo nome, em cartas.json.
+Opcionais em site.json: "tema" (natal ou um de TEMAS), "musica" (código do vídeo no YouTube), "musica_nome"
+e "presente": {"boneco", "item"} e, se quiser, "jogo" (roleta, cartas, copos, mapa, placar ou cartaz) com
+"opcoes". Na roleta, cada opção é "raridade|peso|nome": o peso é a chance.
 O link index.html#fulano já abre a carta dele.
-Precisa só de Pillow. As fotos recortadas da cena saem de recortar.py, e a árvore, de arvore.py.
+Precisa só de Pillow. As fotos recortadas da cena saem de recortar.py, a árvore, de arvore.py, e o anjo
+do envelope da Isa, de anjo.py; os selos dos outros, de selos.py,
+e os bonequinhos dos presentes, de bonecos.py.
 """
 import base64
+import hashlib
 import io
 import json
 import math
@@ -23,7 +34,10 @@ import arvore
 PASTA = Path(__file__).resolve().parent
 # A cena usa coordenadas de desenho; cada caractere cobre CW x CH unidades.
 CW, CH = 9, 15
-X0, X1, Y1 = -1620, 2700, 1800
+TEMAS = {"grunge": "fotos/anjo.png"} | {   # selo de cada tema; as cores ficam em modelo.html
+    t: f"fotos/selo_{t}.png" for t in ("vazio", "celeste", "bomba", "torre", "besouro", "relogio", "foguete",
+                                       "faroeste", "lobo")}
+X0, X1, Y1 = -2160, 2700, 1800
 CEU = (5, 7, 14)
 BASE = 1010                      # chão da árvore
 rnd = random.Random(25)
@@ -103,6 +117,14 @@ def sprite(arquivo, x, base, largura, cw=4.5):
     return cam | {"x": x, "y": base - len(cam["linhas"]) * ch, "cw": cw, "ch": ch}
 
 
+def boneco(nome):
+    """Miniatura do presente, todas na mesma escala."""
+    arquivo = f"fotos/boneco_{nome}.png"
+    if not (PASTA / arquivo).exists():
+        raise SystemExit(f"Boneco desconhecido em site.json: {nome}")
+    return sprite(arquivo, 0, 0, Image.open(PASTA / arquivo).width * .45)
+
+
 def carta(item):
     """Texto da carta, foto em ASCII e a foto de verdade embutida."""
     saida = {"titulo": item["titulo"], "texto": item["texto"]}
@@ -129,7 +151,13 @@ def apelido(nome):
 
 
 def cartas_dos_amigos(amigos):
-    saida = [carta(a) | {"nome": a["nome"], "link": apelido(a["nome"])} for a in amigos]
+    for a in amigos:
+        if a.get("tema", "natal") not in ("natal", *TEMAS):
+            raise SystemExit(f"Tema desconhecido na carta de {a['nome']}: {a['tema']}")
+        if a.get("musica") and not re.fullmatch(r"[\w-]{11}", a["musica"]):
+            raise SystemExit(f"Código de música inválido na carta de {a['nome']}: {a['musica']}")
+    saida = [carta(a) | {"nome": a["nome"], "link": apelido(a["nome"]), "tema": a.get("tema", "natal"),
+                         "musica": a.get("musica", ""), "faixa": a.get("musica_nome", ""), "presente": a.get("presente")} for a in amigos]
     links = [a["link"] for a in saida]
     if "" in links or len(set(links)) < len(links):
         raise SystemExit(f"Dois amigos com o mesmo nome, ou nome vazio: {links}")
@@ -180,9 +208,31 @@ def letreiro(palavra):
     return "\n".join(saida)
 
 
+def ler(arquivo):
+    try:
+        return json.loads((PASTA / arquivo).read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"{arquivo} tem um erro perto da linha {e.lineno}: confira vírgulas e aspas") from None
+
+
+def juntar_textos(amigos, cartas):
+    """Põe as mensagens de cartas.json em cada amigo; "texto" pode ser uma lista de parágrafos."""
+    junto = lambda t, entre: entre.join(t) if isinstance(t, list) else t
+    nomes = {a["nome"] for a in amigos}
+    if nomes != set(cartas):
+        raise SystemExit(f"Nomes diferentes entre site.json e cartas.json: {sorted(nomes ^ set(cartas))}")
+    for a in amigos:
+        c = cartas[a["nome"]]
+        a["titulo"], a["texto"] = c["titulo"], junto(c["texto"], "\n\n")
+        if a.get("presente"):
+            p = c["presente"]
+            a["presente"] |= {"vale": ""} | p | {"texto": junto(p["texto"], "\n")}
+
+
 def main():
-    dados = json.loads((PASTA / "cartas.json").read_text(encoding="utf-8"))
+    dados = ler("site.json")
     presentes, amigos = dados["presentes"], dados.get("amigos", [])
+    juntar_textos(amigos, ler("cartas.json"))
     if not 1 <= len(presentes) <= 6:
         raise SystemExit("A cena comporta de 1 a 6 presentes")
     vao = 900 / max(4, len(presentes))
@@ -196,12 +246,19 @@ def main():
         "treno": sprite("fotos/treno.png", 0, 0, 380), "vazio": sprite("fotos/treno_vazio.png", 0, 0, 380),
         "rena": sprite("fotos/rena.png", 0, 0, 150), "terra": sprite("fotos/terra.png", 0, 0, 600, 6),
         "lua": sprite("fotos/lua.png", 0, 0, 200),
+        "selos": {t: sprite(TEMAS[t], 0, 0, 450) for t in sorted({a.get("tema", "natal") for a in amigos} - {"natal"})},
+        "bonecos": {b: boneco(b) for b in sorted({a["presente"]["boneco"] for a in amigos if a.get("presente")})},
         "cartas": [carta(dados["noel"])] + [carta(p) for p in presentes],
         "amigos": cartas_dos_amigos(amigos),
-        "fotos": FOTOS, "musica": dados.get("musica", ""),
+        "recados": ler("recados.json"), "fotos": FOTOS, "musica": dados.get("musica", ""),
         "fala": dados["fala_do_noel"], "nome": dados["nome_do_noel"],
         "banco": endereco_do_banco(dados.get("banco_de_recados", "")), "abrem": dados.get("presentes_abrem", ""),
     }
+    desenhos = "// Feito por gerar.py. Não editar: as mensagens ficam em cartas.json.\nconst CENA = " \
+        + json.dumps(cena, separators=(",", ":"), ensure_ascii=False) + ";\n"
+    (PASTA / "cena.js").write_text(desenhos, encoding="utf-8")
+    # muda o endereço dos arquivos quando eles mudam, para o navegador não usar os antigos
+    versao = hashlib.sha256(b"".join((PASTA / f).read_bytes() for f in ("cena.js", "script.js", "estilo.css")))
     titulo = dados["titulo"]
     trocas = {
         "%%TITULO%%": escape(" ".join(titulo).capitalize()),
@@ -209,14 +266,15 @@ def main():
         "%%COLUNAS%%": str(max(len(p) for p in titulo) * 6 - 1),
         "%%MENSAGEM%%": escape(dados["mensagem"]),
         "%%DICA%%": escape(dados["dica_com_cartas" if amigos else "dica"]),
-        "%%CENA%%": json.dumps(cena, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"),
+        "%%VERSAO%%": versao.hexdigest()[:8],
     }
     html = (PASTA / "modelo.html").read_text(encoding="utf-8")
     for marca, valor in trocas.items():
         html = html.replace(marca, valor)
     destino = PASTA / "index.html"
     destino.write_text(html, encoding="utf-8")
-    print(f"{destino}  ({destino.stat().st_size / 1024:.0f} KB)")
+    for f in (destino, PASTA / "cena.js"):
+        print(f"{f}  ({f.stat().st_size / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":

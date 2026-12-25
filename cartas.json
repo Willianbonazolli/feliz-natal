@@ -1,28 +1,161 @@
 {
-  "titulo": ["FELIZ", "NATAL"],
-  "mensagem": "Natal bom é Natal com resenha.",
-  "dica": "Toca nos presentes. Eles não mordem.",
-  "dica_com_cartas": "Sua carta está com o Cachorro Resenhex. Toca nele.",
-  "nome_do_noel": "Cachorro Resenhex",
-  "fala_do_noel": "Au au! Quer dizer... ho ho ho! Eu sou o Cachorro Resenhex, o Papai Noel da resenha. Vim do espaço trazer carta pra todo mundo. Feliz Natal!",
-  "presentes_abrem": "2026-12-25T12:00:00-03:00",
-  "banco_de_recados": "",
-  "musica": "E8gmARGvPlI",
-  "noel": {"titulo": "Cachorro Resenhex", "texto": "O Papai Noel titular pediu folga. O Cachorro Resenhex aceitou trabalhar em troca de petisco.\n\nTrouxe o saco cheio. Cheirou tudo antes.", "foto": "fotos/cachorro_noel.jpg"},
-  "amigos": [
-    {"nome": "Isa", "titulo": "Isa, chegou a sua", "texto": "Feliz natal isaaa que você consiga sair do ferro 2 ano que vem, espero que a sua sage perca o volante", "foto": "fotos/amigos/01.png"},
-    {"nome": "Larpileiro", "titulo": "Para Larpileiro, com latidos", "texto": "As renas tentaram falar o seu nome e desistiram. Saiu só \"au\".\n\nQue 2027 venha leve. E que a rabanada venha em dobro.", "foto": "fotos/amigos/02.webp"},
-    {"nome": "Gumz", "titulo": "Gumz, abre com cuidado", "texto": "Esta carta veio do espaço, passou pela atmosfera e só queimou um pouquinho.\n\nFeliz Natal! Guarda um pedaço de pernil para o Noel. Ele já está de olho.", "foto": "fotos/amigos/03.webp"},
-    {"nome": "Igor", "titulo": "Igor, você está na lista", "texto": "Na dos bonzinhos ou na outra, o Noel não quis dizer. Só abanou o rabo.\n\nFeliz Natal, e que nunca falte resenha.", "foto": "fotos/amigos/04.png"},
-    {"nome": "Bispo", "titulo": "A bênção, Bispo", "texto": "A ceia só começa depois da sua palavra. Então fala rápido, que o arroz está esfriando.\n\nFeliz Natal!", "foto": "fotos/amigos/05.png"},
-    {"nome": "Melo", "titulo": "Melo, entrega especial", "texto": "O trenó desviou da Lua só para trazer isto.\n\nQue o Natal seja doce, o ano seja bom e o grupo pare de marcar rolê que não acontece.", "foto": "fotos/amigos/06.webp"},
-    {"nome": "Thigas", "titulo": "Thigas, assina aqui", "texto": "Entrega feita por um cachorro de vestido. Se alguém perguntar, foi isso mesmo.\n\nFeliz Natal! Que 2027 brilhe mais que esta árvore.", "foto": "fotos/amigos/07.png"},
-    {"nome": "Eneias", "titulo": "Eneias, missão cumprida", "texto": "Três renas, um trenó e uma reentrada na atmosfera. Tudo para dizer: feliz Natal.\n\nQue a sua mesa esteja cheia e o celular, no silencioso.", "foto": "fotos/amigos/08.png"}
-  ],
-  "presentes": [
-    {"cor": "vermelha", "titulo": "Vale 1 churrasco", "texto": "Válido no dia em que alguém finalmente marcar a data.\n\nVocê leva a carne.", "foto": "fotos/doberman_presente.png"},
-    {"cor": "verde", "titulo": "Vale 1 áudio de 7 minutos", "texto": "Você escuta em 2x, não entende nada e responde \"kkkkk\".", "foto": "fotos/doberman_presente.png"},
-    {"cor": "azul", "titulo": "Vale 1 \"tô chegando\"", "texto": "Emitido por quem ainda está entrando no banho.", "foto": "fotos/doberman_presente.png"},
-    {"cor": "dourada", "titulo": "Tentei embrulhar", "texto": "Sobrou focinho.", "foto": "fotos/doberman_presente.png"}
-  ]
+  "Isa": {
+    "titulo": "Isa, a sage sem parede - Reyna",
+    "texto": [
+      "Feliz natal isaaa que você consiga sair do ferro 2 ano que vem, espero que a sua sage perca o volante",
+      "Pedi pro Noel um duo que cura. Ele olhou o seu histórico, tirou o gorro e fez um minuto de silêncio.",
+      "Mas olha: vc tem o coração puro e um dia vai ser radiante.",
+      "Valeu por estar sempre aqui."
+    ],
+    "presente": {
+      "titulo": "Elo Job Reverso",
+      "texto": [
+        "Te levo pro ferro 70 em 1 dia."
+      ],
+      "vale": "1 noite de duo sem reclamar da sage"
+    }
+  },
+  "Larpileiro": {
+    "titulo": "Larpileiro, o coração puro da borracharia",
+    "texto": [
+      "A Kai'Sa caiu no Vazio ainda criança e voltou mais forte. Você cai na fila ranqueada todo dia e volta pedindo mais uma. No fundo, é a mesma história.",
+      "Que em 2027 o seu suporte ande junto, o jungle lembre que o bot existe e ninguém diga \"foi lag\".",
+      "Você tem o coração puro. O resto a gente resolve na borracharia. Feliz Natal!"
+    ],
+    "presente": {
+      "titulo": "Skin da Kai'Sa",
+      "texto": [
+        "Você tem o coração puro e vai sair da borracharia."
+      ],
+      "vale": "3 partidas comigo de suporte pra você"
+    }
+  },
+  "Gumz": {
+    "titulo": "Gumz, Traz ela",
+    "texto": [
+      "Feliz natal meu lindo bruno gumz",
+      "O Noel perguntou o que você queria. Eu respondi: \"farmar em paz por uns 35 minutos\". Ele disse que milagre é com outro departamento.",
+      "Que 2027 seja o seu late game. E se alguém pedir FF aos 15, lembra: os trabalhos começaram, 3h no carro btw",
+      "Valeu por resenhar com a gente. Feliz Natal!"
+    ],
+    "presente": {
+      "titulo": "Certificado de paciência",
+      "texto": [
+        "Certificamos que Gumz esperou o nível 16 da Kayle. O time não esperou."
+      ],
+      "vale": "1 partida sem ninguém dar FF antes da hora"
+    }
+  },
+  "Igor": {
+    "titulo": "Igor, mugetsu challenger obby",
+    "texto": [
+      "Huh Huh Foi o último Natal do Noel.",
+      "Huh huh na verdade eu gosto muito de yas mujetsu Huh Huh darknerss destoar",
+      "Que em 2027 a sua smoke caia no lugar certo, a sua flash cegue só o outro time \"rush B\"",
+      "Feliz natal, mrs resenha, que não caia outra nidalee na sua partida"
+    ],
+    "presente": {
+      "titulo": "Caixa do Noel",
+      "texto": [
+        "Gira aí. Tem chance de vir ouro."
+      ],
+      "vale": "1 AWP dropada por partida, por uma noite"
+    }
+  },
+  "Bispo": {
+    "titulo": "Bispo, a vila de curitiba te espera",
+    "texto": [
+      "Escolha um caminho: ser o bispo ou ser larp",
+      "O Noel ofereceu três cartas e você ficou 20 minutos lendo cada uma. O peru esfriou, a rena dormiu e no fim você pulou a recompensa.",
+      "Que 2027 venha com relíquia boa, e histórias pra gente rir do bispo!!!",
+      "Te esperamos aqui de voltar no discord após proximas resenhas Feliz Natal!"
+    ],
+    "presente": {
+      "titulo": "Escolha uma carta",
+      "texto": [
+        "Só uma. O resto volta para o baralho."
+      ]
+    }
+  },
+  "Melo": {
+    "titulo": "Melo, mog girl",
+    "texto": [
+      "Feliz natal meloooo, senta no banco, salva e respira",
+      "Eu dei o mapa. Faz três dias que ele está no escuro, pulando em espinho.",
+      "Que em 2027 vc hite mais que o bispo no twt",
+      "Vc sente um vazio que vai se esvair em 2027"
+    ],
+    "presente": {
+      "titulo": "Mapa do reino dos insetos",
+      "texto": [
+        "O mapa é este. Boa sorte."
+      ],
+      "vale": "1 noite de call enquanto você apanha de chefe"
+    }
+  },
+  "Thigas": {
+    "titulo": "Thigaru, kokou no hitou",
+    "texto": [
+      "Feliz natal thigasss, o bar abriu e os trabalhos começaram",
+      "Espero que vc consiga acabar com o bispo esse ano!!",
+      "Que 2027 não te traga nenhum copo suspeito. Se ela sorrir demais, não bebe.",
+      "A Kurumi disse que o seu tempo acabou, mas pra resenha sempre dá tempo de mais uma."
+    ],
+    "presente": {
+      "titulo": "Escolha um copinho",
+      "texto": [
+        "Um está limpo. O outro, não."
+      ]
+    }
+  },
+  "Eneias": {
+    "titulo": "Eneias, Nessa Idade GOSTOU?",
+    "texto": [
+      "Feliz natal eneiasss, que em 2027 vc finalmente acerte um aéreo",
+      "O Noel tentou subir com o trenó: errou a bola, errou o gol e acertou a própria rena. What a save!",
+      "Que nunca falte turbo e que não caia outro parceiro que rouba a bola na sua partida.",
+      "Pode errar o que quiser, agora estou indo dormir amor"
+    ],
+    "presente": {
+      "titulo": "Placar final",
+      "texto": [
+        "What a save! What a save! What a save!"
+      ],
+      "vale": "1 noite de Rocket League cantando Chop Suey"
+    }
+  },
+  "Marco": {
+    "titulo": "Marco, o batman nogaretir",
+    "texto": [
+      "Feliz natal marcooo, procurado por dizer \"só vou fazer uma missão\" e sumir por quatro horas",
+      "O Noel foi te buscar no Velho Oeste e voltou de Vice City, com um flamingo no lugar da rena. Ninguém perguntou nada.",
+      "Que 2027 te traga um cavalo fiel, zero estrelas e o GTA 6 rodando liso.",
+      "Se der tudo errado, o josue te carrega no lor"
+    ],
+    "presente": {
+      "titulo": "Procurado",
+      "texto": [
+        "Visto pela última vez prometendo que hoje entrava."
+      ],
+      "vale": "1 noite de Red Dead Online, ou o dia do GTA 6"
+    }
+  },
+  "Josué": {
+    "titulo": "Josué, o lobo pidão",
+    "texto": [
+      "Feliz natal josueee, que em 2027 vc termine o ano com as duas pernas",
+      "De Warwick vc sente o cheiro de quem está com pouca vida do outro lado do mapa. O Noel espirrou e vc já estava correndo.",
+      "Que o pão não seja seco, que o smite caia no tempo certo e que ninguém mais roube a sua jungle.",
+      "Quem apanha tanto e aguenta mta porra calada tem que ser lembrado!!."
+    ],
+    "presente": {
+      "titulo": "Contrato de trabalho",
+      "texto": [
+        "Cargo: minerador no deserto.",
+        "Salário: pão seco.",
+        "Plano de saúde: correr."
+      ],
+      "vale": "1 noite em que ninguém rouba a sua jungle"
+    }
+  }
 }

@@ -1,0 +1,30 @@
+{
+  "titulo": ["FELIZ", "NATAL"],
+  "mensagem": "Natal bom é Natal com resenha.",
+  "dica": "Toca nos presentes. Eles não mordem.",
+  "dica_com_cartas": "Sua carta está com o Cachorro Resenhex. Toca nele.",
+  "nome_do_noel": "Cachorro Resenhex",
+  "fala_do_noel": "Au au! Quer dizer... ho ho ho! Eu sou o Cachorro Resenhex, o Papai Noel da resenha. Vim do espaço trazer carta pra todo mundo. Feliz Natal!",
+  "presentes_abrem": "2026-12-25T12:00:00-03:00",
+  "banco_de_recados": "",
+  "musica": "E8gmARGvPlI",
+  "noel": {"titulo": "Cachorro Resenhex", "texto": "O Papai Noel titular pediu folga. O Cachorro Resenhex aceitou trabalhar em troca de petisco.\n\nTrouxe o saco cheio. Cheirou tudo antes.", "foto": "fotos/cachorro_noel.jpg"},
+  "amigos": [
+    {"nome": "Isa", "foto": "fotos/amigos/01.png", "tema": "grunge", "musica": "0fcRa5Z6LmU", "musica_nome": "The Zephyr Song", "presente": {"boneco": "grunge", "item": "Guitarrista grunge, edição ferro 70"}},
+    {"nome": "Larpileiro", "foto": "fotos/amigos/02.webp", "tema": "vazio", "musica": "_NXLlMAMwDU", "musica_nome": "Glum (In The Park)", "presente": {"boneco": "vazio", "item": "Caçadora do Vazio"}},
+    {"nome": "Gumz", "foto": "fotos/amigos/03.webp", "tema": "celeste", "musica": "QTxMAycHnos", "musica_nome": "1AM FREESTYLE", "presente": {"boneco": "celeste", "item": "Guerreira celeste, já no nível 16"}},
+    {"nome": "Igor", "foto": "fotos/amigos/04.png", "tema": "bomba", "musica": "B8h7gQYe-kE", "musica_nome": "UNENDLICHKEIT", "presente": {"boneco": "soldado", "item": "Soldado com AWP de papelão", "jogo": "roleta", "opcoes": ["azul|40|P250 Areia do Quintal", "azul|15|MP9 Calçada Molhada", "roxa|22|Galil Pão de Queijo", "rosa|12|AK Panetone", "vermelha|6|AWP Rabanada", "ouro|5|Faca de Cortar Peru"]}},
+    {"nome": "Bispo", "foto": "fotos/amigos/05.png", "tema": "torre", "musica": "GGuHtbcCDEA", "musica_nome": "Obstacles", "presente": {"boneco": "escalador", "item": "Cavaleiro que sobe a torre", "jogo": "cartas", "opcoes": ["Golpe|1 partida carregada por mim", "Defesa|1 sermão inteiro sem ninguém interromper", "Poder|1 noite em que você escolhe o jogo"]}},
+    {"nome": "Melo", "foto": "fotos/amigos/06.webp", "tema": "besouro", "musica": "Tf7QWxpzI60", "musica_nome": "Dear Maria, Count Me In", "presente": {"boneco": "besouro", "item": "Besourinho de capa e ferrão", "jogo": "mapa"}},
+    {"nome": "Thigas", "foto": "fotos/amigos/07.png", "tema": "relogio", "musica": "icXUkIfZxyg", "musica_nome": "King for a Day", "presente": {"boneco": "barwoman", "item": "Bartender do submundo", "jogo": "copos", "opcoes": ["Escapou! A próxima bebida é por minha conta.", "Caiu! A próxima bebida é por sua conta."]}},
+    {"nome": "Eneias", "foto": "fotos/amigos/08.png", "tema": "foguete", "musica": "MlcJQYON2Go", "musica_nome": "Chop Suey!", "presente": {"boneco": "piloto", "item": "Piloto roqueiro com bola", "jogo": "placar"}},
+    {"nome": "Marco", "foto": "fotos/amigos/marco.png", "tema": "faroeste", "musica": "m8QQR-wQA0I", "musica_nome": "Star Shopping", "presente": {"boneco": "caubo", "item": "Caubói de boia de flamingo", "jogo": "cartaz"}},
+    {"nome": "Josué", "foto": "fotos/amigos/josue.png", "tema": "lobo", "musica": "4VxdufqB9zg", "musica_nome": "Something In The Way", "presente": {"boneco": "lobo", "item": "Lobo samurai do deserto"}}
+  ],
+  "presentes": [
+    {"cor": "vermelha", "titulo": "Vale 1 churrasco", "texto": "Válido no dia em que alguém finalmente marcar a data.\n\nVocê leva a carne.", "foto": "fotos/doberman_presente.png"},
+    {"cor": "verde", "titulo": "Vale 1 áudio de 7 minutos", "texto": "Você escuta em 2x, não entende nada e responde \"kkkkk\".", "foto": "fotos/doberman_presente.png"},
+    {"cor": "azul", "titulo": "Vale 1 \"tô chegando\"", "texto": "Emitido por quem ainda está entrando no banho.", "foto": "fotos/doberman_presente.png"},
+    {"cor": "dourada", "titulo": "Tentei embrulhar", "texto": "Sobrou focinho.", "foto": "fotos/doberman_presente.png"}
+  ]
+}
