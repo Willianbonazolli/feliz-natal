@@ -1,0 +1,28 @@
+{
+  "titulo": ["FELIZ", "NATAL"],
+  "mensagem": "Natal bom é Natal com resenha.",
+  "dica": "Toca nos presentes. Eles não mordem.",
+  "dica_com_cartas": "Sua carta está com o Cachorro Resenhex. Toca nele.",
+  "nome_do_noel": "Cachorro Resenhex",
+  "fala_do_noel": "Au au! Quer dizer... ho ho ho! Eu sou o Cachorro Resenhex, o Papai Noel da resenha. Vim do espaço trazer carta pra todo mundo. Feliz Natal!",
+  "presentes_abrem": "2026-12-25T12:00:00-03:00",
+  "banco_de_recados": "",
+  "musica": "E8gmARGvPlI",
+  "noel": {"titulo": "Cachorro Resenhex", "texto": "O Papai Noel titular pediu folga. O Cachorro Resenhex aceitou trabalhar em troca de petisco.\n\nTrouxe o saco cheio. Cheirou tudo antes.", "foto": "fotos/cachorro_noel.jpg"},
+  "amigos": [
+    {"nome": "Isa", "titulo": "Isa, chegou a sua", "texto": "Feliz natal isaaa que você consiga sair do ferro 2 ano que vem, espero que a sua sage perca o volante", "foto": "fotos/amigos/01.png"},
+    {"nome": "Larpileiro", "titulo": "Para Larpileiro, com latidos", "texto": "As renas tentaram falar o seu nome e desistiram. Saiu só \"au\".\n\nQue 2027 venha leve. E que a rabanada venha em dobro.", "foto": "fotos/amigos/02.webp"},
+    {"nome": "Gumz", "titulo": "Gumz, abre com cuidado", "texto": "Esta carta veio do espaço, passou pela atmosfera e só queimou um pouquinho.\n\nFeliz Natal! Guarda um pedaço de pernil para o Noel. Ele já está de olho.", "foto": "fotos/amigos/03.webp"},
+    {"nome": "Igor", "titulo": "Igor, você está na lista", "texto": "Na dos bonzinhos ou na outra, o Noel não quis dizer. Só abanou o rabo.\n\nFeliz Natal, e que nunca falte resenha.", "foto": "fotos/amigos/04.png"},
+    {"nome": "Bispo", "titulo": "A bênção, Bispo", "texto": "A ceia só começa depois da sua palavra. Então fala rápido, que o arroz está esfriando.\n\nFeliz Natal!", "foto": "fotos/amigos/05.png"},
+    {"nome": "Melo", "titulo": "Melo, entrega especial", "texto": "O trenó desviou da Lua só para trazer isto.\n\nQue o Natal seja doce, o ano seja bom e o grupo pare de marcar rolê que não acontece.", "foto": "fotos/amigos/06.webp"},
+    {"nome": "Thigas", "titulo": "Thigas, assina aqui", "texto": "Entrega feita por um cachorro de vestido. Se alguém perguntar, foi isso mesmo.\n\nFeliz Natal! Que 2027 brilhe mais que esta árvore.", "foto": "fotos/amigos/07.png"},
+    {"nome": "Eneias", "titulo": "Eneias, missão cumprida", "texto": "Três renas, um trenó e uma reentrada na atmosfera. Tudo para dizer: feliz Natal.\n\nQue a sua mesa esteja cheia e o celular, no silencioso.", "foto": "fotos/amigos/08.png"}
+  ],
+  "presentes": [
+    {"cor": "vermelha", "titulo": "Vale 1 churrasco", "texto": "Válido no dia em que alguém finalmente marcar a data.\n\nVocê leva a carne.", "foto": "fotos/doberman_presente.png"},
+    {"cor": "verde", "titulo": "Vale 1 áudio de 7 minutos", "texto": "Você escuta em 2x, não entende nada e responde \"kkkkk\".", "foto": "fotos/doberman_presente.png"},
+    {"cor": "azul", "titulo": "Vale 1 \"tô chegando\"", "texto": "Emitido por quem ainda está entrando no banho.", "foto": "fotos/doberman_presente.png"},
+    {"cor": "dourada", "titulo": "Tentei embrulhar", "texto": "Sobrou focinho.", "foto": "fotos/doberman_presente.png"}
+  ]
+}

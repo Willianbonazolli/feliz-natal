@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "recados": {
+      ".read": true,
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['nome', 'texto', 'quando'])",
+        "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "texto": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200" },
+        "quando": { ".validate": "newData.val() == now" },
+        "$outro": { ".validate": false }
+      }
+    }
+  }
+}
